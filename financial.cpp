@@ -47,7 +47,6 @@ void TwoLargestSurges(vector<pair<string, double> > records) {
 int main() {
     int n= 0;
     vector<pair<string, double> > records;
-    vector<pair<double, double> > results;
     cout << "Enter the number of records: ";
     cin >> n;
     for (int i = 0; i < n; i++) {

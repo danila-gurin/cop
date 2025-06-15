@@ -3,14 +3,17 @@ using namespace std;
 
 int main() {
     int n = 0;
+    // prompt the user for the number of hashtags until a valid number is received
     while (n == 0 || n < 0) {
-        cout << "Please the number of hashtags you want to use: ";
+        cout << "Please the enter a valid number of hashtags you want to use: ";
         cin >> n;
     }
 
     // Dynamically allocate arrays based on user input
     string* hashtags = new string[n];
     int* frequencies = new int[n];
+
+    // input the hashtags and their frequencies based on previous input 
     for (int i = 0; i < n; i++) {
         cout << "Enter the hashtag: ";
         cin >> hashtags[i];
@@ -18,6 +21,7 @@ int main() {
         cin >> frequencies[i];
     }
 
+    // show the pairs prior to sorting
     cout << "Hashtags and their frequencies before sorting: ";
     for (int i = 0; i < n; i++) {
         cout << "#" << hashtags[i] << ": " << frequencies[i];
@@ -38,6 +42,7 @@ int main() {
         swap(hashtags[i], hashtags[maxIndex]);
     }
 
+    // show the pairs after sorting
     cout << "Hashtags and their frequencies after sorting: ";
     for (int i = 0; i < n; i++) {
         cout << "#" << hashtags[i] << ": " << frequencies[i];
