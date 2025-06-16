@@ -3,16 +3,24 @@
 using namespace std;
 
 int extendedGCD(int a, int b, int& x, int& y) {
-    if (b == 0) {
-        x= 1;
-        y= 0;
-        return a;
+    int s= 0, oldS = 1;
+    int t= 1, oldT= 0;
+    int r= b, oldR = a;
+    while (r != 0) {
+        int q= oldR / r;
+        int tempR = r;
+        r = oldR - q * r;
+        oldR = tempR;
+        int tempS = s;
+        s = oldS - q * s;
+        oldS = tempS;
+        int tempT = t;  
+        t = oldT - q * t;
+        oldT = tempT;
     }
-    int x1, y1;
-    int gcd = extendedGCD(b, a % b, x1, y1);
-    x = y1;
-    y = x1 - (a / b) * y1;
-    return gcd;
+    x= oldS;
+    y= oldT;
+    return oldR ; // gcd(a, b)
 }
 
 int modInverse(int e, int phiN) {
@@ -47,24 +55,18 @@ int main() {
 
     int N = p*q;
     int phiN = (p - 1) * (q - 1);
-    int gcd;
+    int x, y;
 
     do {
-        cout << "enter a valid exponent e (1 < e < " << phiN << ", comprime to " << phiN << "): ";
+        cout << "enter a valid exponent e (1 < e < " << phiN << ", coprime to " << phiN << "): ";
         cin >> e;
         
-        extendedGCD(e, phiN, gcd, gcd);
-        if (e <= 1 || e >= phiN || extendedGCD(e, phiN, gcd, gcd) != 1) {
-            cout << "e must be betweeen 1 and " << phiN << " and coprime to " << phiN << ". Please try again." << endl;
-        }
-    } while (e <= 1 || e >= phiN || extendedGCD(e, phiN, gcd, gcd) != 1);
+        extendedGCD(e, phiN, x, y);
+       
+    } while (e <= 1 || e >= phiN || extendedGCD(e, phiN, x, y) != 1);
 
     int d = modInverse(e, phiN);
-    if (d == -1) {
-        cout << "No modular inverse exists for e = " << e << " and phiN = " << phiN << endl;
-        return 1;
-    }   
-
+  
     cout << "N = " << N << endl;
     cout << "phiN = " << phiN << endl;
     cout << "Private exponent d = " << d << endl;
