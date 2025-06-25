@@ -5,7 +5,7 @@ from collections import defaultdict
 emails_by_firm = defaultdict(list)
 
 # Assuming the CSV data is in a file named 'collectedAttorneys - Sheet1.csv'
-with open('collectedAttorneys - Sheet1.csv', 'r', encoding='utf-8') as file:
+with open('collectedAttorneys - Sheet1(5).csv', 'r', encoding='utf-8') as file:
     reader = csv.DictReader(file)
     for row in reader:
         firm = row['Firm'].strip()
