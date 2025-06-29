@@ -92,6 +92,7 @@ def main():
     
     
     sortEarthquakeByMag(my_list)
+    # set the strongest earthquake
     strongest_quake = my_list[0]
     print("Earthquakes sorted by magnitude:")
     for quake in my_list[:10]:
@@ -102,6 +103,7 @@ def main():
         print()
     print("------------------------------------------------------------")
     sortEarthquakeByDate(my_list)
+    # set the most recent earthquake
     most_recent_quake = my_list[0]
     print("Earthquakes sorted by date:")
 
@@ -111,10 +113,14 @@ def main():
         print("Location:" + str(quake.location))
         print("Lat/Long:" + str(quake.latit) + "," + str(quake.longit))
         print()
-        
+    
+    
+    # make the scatter plot and bar chart    
     makeScatterPlot(my_list)
     makeBarChart(my_list)
     
+    
+    # print the strongest and most recent earthquakes
     print("------------------------------------------------------------")
     print("The strongest earthquake recorded was:")
     print("Magnitude: " + str(strongest_quake.magnitude))
