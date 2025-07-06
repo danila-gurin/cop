@@ -85,35 +85,30 @@ void traverseList(node *start) {
     }
 }
 
-void addToList(node *start) {
-    node *newnode, *temp, *prev;
+void addToList() {
+    node *newnode;
+    newnode = getNode();
     if (start == NULL) {
-        cout << "No events have been recorded yet." << endl;
+        start = newnode;
+    } else {
+        newnode->right = start;
+        start->left = newnode;
+        start = newnode;
+    }
+}
+
+void deleteFromList() {
+    node *temp;
+    if (start == NULL) {
+        cout << "No events to delete." << endl;
         return;
     }
-
-    int pos = 0, nodectr, ctr = 1;
-        while (pos <= 1 || pos > nodectr) {
-            cout << "Enter the position to insert the event record: ";
-            cin >> pos;
-            nodectr = countNode(start);
-            if (pos <= 1 || pos > nodectr + 1) {
-                cout << "Invalid position. Please enter a position between 1 and " << nodectr + 1 << "." << endl;
-            }
-        }
-    temp = start;
-    prev = start;
-
-    while (ctr < pos) {
-        prev = temp;
+    temp = start; 
+    while (temp->right) {
         temp = temp->right;
-        ctr++;
     }
-    newnode->left = prev;
-    newnode->right = temp;
-    prev->right = newnode;
-    temp->left = newnode;
-    
+    temp->left->right = NULL;
+    free(temp);
 
 }
 
@@ -124,10 +119,9 @@ int main() {
 
 
     menu:
-        cout << "Welcome to the Event Management System!" << endl;
         cout << "1. Add Event Record" << endl;
-        cout << "2. Insert Event Record" << endl;
-        cout << "3. Delete Event Record" << endl;
+        cout << "2. Insert Event Record at the Beginning" << endl;
+        cout << "3. Delete Most Recent Event Record" << endl;
         cout << "4. Display Event Records" << endl;
         cout << "5. Exit" << endl;
 
@@ -160,10 +154,16 @@ int main() {
 
     if (choice == 2) {
         choice = 0; 
-        node* newnode = getNode();
-        addToList(newnode);
+        addToList();
         goto menu;
 
+    }
+
+    if (choice == 3) {
+        choice = 0;
+        deleteFromList();
+        cout << "Most recent event record deleted successfully!" << endl;
+        goto menu;
     }
 
     if (choice == 4) {
@@ -171,6 +171,8 @@ int main() {
         traverseList(start);
         goto menu;
     }
+
+
 
     if (choice == 5) {
         cleanUp();
