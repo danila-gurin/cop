@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <limits>
+#include <string>
 using namespace std;
 
 
@@ -18,7 +19,7 @@ node *start = NULL;
 // a getNode function to create a new node
 node* getNode() {
     node* newnode;
-    newnode = (node*)malloc(sizeof(node));
+    newnode = new node;
     if (newnode == NULL) {
         cout << "Memory allocation failed" << endl;
         exit(1);
@@ -61,7 +62,7 @@ void cleanUp() {
     while (start != NULL) {
         temp = start;
         start = start->next;
-        free(temp);
+        delete temp;
     }
 }
 
@@ -175,7 +176,7 @@ void deleteFromList() {
 
     // if the position is valid, delete the node at the specified position
         prev->next = temp->next;
-        free(temp);
+        delete temp;
     } else {
         cout << "Invalid position. Please enter a position between 1 and " << nodectr + 1 << "." << endl;
         }
