@@ -20,7 +20,7 @@ node *start = NULL;
 node* getNode() {
     // allocate memory for a new node
     node* newnode;
-    newnode = (node*)malloc(sizeof(node));
+    newnode = new node;
 
     // validate all inputs
     cout << "Enter event ID: ";
@@ -61,7 +61,7 @@ void cleanUp() {
     while (start != NULL) {
         temp = start;
         start = start->right;
-        free(temp);
+        delete temp;
     }
 }   
 
@@ -134,7 +134,7 @@ void deleteFromList() {
 
     // if there is only one node, delete it and set start to NULL
     if (countNode(start) == 1) {
-        free(start);
+        delete start;
         start = NULL;
         return;
     }
@@ -145,7 +145,7 @@ void deleteFromList() {
         temp = temp->right;
     }
     temp->left->right = NULL;
-    free(temp);
+    delete temp;
 
 }
 
@@ -156,10 +156,10 @@ int main() {
 
     // menu loop
     menu:
-        cout << "1. Add Event Record" << endl;
-        cout << "2. Insert Event Record at the Beginning" << endl;
-        cout << "3. Delete Most Recent Event Record" << endl;
-        cout << "4. Display Event Records" << endl;
+        cout << "1. Log ‘n’ Events" << endl;
+        cout << "2. Insert Event at the Beginning" << endl;
+        cout << "3. Delete Most Recent Event" << endl;
+        cout << "4. Display All Events" << endl;
         cout << "5. Exit" << endl << endl;
 
     // make sure the choice is valid
