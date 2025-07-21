@@ -5,11 +5,10 @@
 using namespace std;
 
 
-// struct for a single linked list
+// struct for a queue to manage customer orders
 struct CustomerQueue {
     int customerOrderId;
     string customerName;
-    string timestamp;
     struct CustomerQueue *next;
 };
 typedef struct CustomerQueue node;
@@ -21,10 +20,6 @@ node *rear = NULL;
 node* getNode() {
     node* newnode;
     newnode = new node;
-    if (newnode == NULL) {
-        cout << "Memory allocation failed" << endl;
-        exit(1);
-    }
 
     // make sure to validate input for each data field
     cout << "Enter customer order ID: ";
@@ -50,28 +45,30 @@ void cleanUp() {
     }
 }
 
+// function to insert a new customer order into the queue
 void insertCustomer() {
     node *temp, *newnode;
     newnode = getNode();
+    // if the queue is empty, set both front and rear to the new node
     if (front == NULL) {
         front = newnode;
         rear = newnode;
     } else {
-        temp = front;
-        while (temp->next != NULL) {
-            temp = temp->next;
-        }
-        temp->next = newnode;
+        // if the queue is not empty, add the new node to the end of the queue
+        rear->next = newnode;
         rear = newnode;
     }
 }
 
+// function to process and remove the front customer order from the queue
 void deleteCustomer() {
     node *temp;
+    // check if the queue is empty before processing
     if (front == NULL) {
         cout << "Queue is empty. No customer to process." << endl;
         return;
     } else {
+        // if the queue is not empty, process the front customer order
         temp = front;
         cout << "Processing customer order ID: " << front->customerOrderId << ", Name: " << front->customerName << endl;
         front = front->next;
@@ -80,6 +77,7 @@ void deleteCustomer() {
 
 }
 
+// function to display all customer orders in the queue
 void displayCustomers() {
     node *temp;
     if (front == NULL) {
@@ -101,6 +99,7 @@ void displayCustomers() {
 int main() {
     int choice = 0;
   
+    // main loop to display menu and handle user choices
     while (true) {
         cout << "1. Insert a customer/order to the queue" << endl;
         cout << "2. Process and remove the customer/order" << endl;
